@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FallSafe Bracelet — Inside the build</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- 3D view sits fixed behind the page; scrolling the sections drives it -->
+<div id="viewer" class="viewer" aria-hidden="true"></div>
+<div class="progress"><div id="progress-bar"></div></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="mark">◎</span> FallSafe</a>
+  <nav>
+    <a href="#enclosure">Enclosure</a>
+    <a href="#modules">Modules</a>
+    <a href="#electronics">Main board</a>
+    <a href="#charging">Charging</a>
+    <a href="#parts">Parts list</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero" data-step="hero">
+    <p class="eyebrow">Wearable fall detection</p>
+    <h1>FallSafe<br/>Bracelet</h1>
+    <p class="lead">A compact wrist-worn case that packs a microcontroller, motion sensor, battery and haptic motor. Scroll to take it apart, one piece at a time.</p>
+    <div class="hero-stats" id="hero-stats"></div>
+    <div class="scroll-cue">Scroll to explore <span>↓</span></div>
+  </section>
+
+  <div id="story"></div>
+
+  <section class="overview" data-step="overview">
+    <div class="card">
+      <p class="eyebrow">Everything together</p>
+      <h2>The full assembly</h2>
+      <p>The whole model, pulled apart so you can see how the layers stack: lid, modules, board, and the base that holds it all.</p>
+    </div>
+  </section>
+
+  <section id="parts" class="solid parts">
+    <div class="wrap">
+      <p class="eyebrow">At a glance</p>
+      <h2>Key parts</h2>
+      <p class="muted">The parts featured above. Sizes are measured from the CAD geometry (bounding box, mm). Click a row to jump to it.</p>
+      <div class="table-wrap"><table id="parts-table"></table></div>
+    </div>
+  </section>
+
+  <footer class="solid footer">
+    <div class="wrap">
+      <span><span class="mark">◎</span> FallSafe Bracelet</span>
+      <span class="muted">Generated from <code id="src">fall-bracelet-case.step</code></span>
+    </div>
+  </footer>
+</main>
+
+<div id="loading" class="loading">Loading model…</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

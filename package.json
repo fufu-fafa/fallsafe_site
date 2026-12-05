@@ -1,0 +1,12 @@
+{
+  "name": "fallsafe-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:model": "node tools/convert-step.mjs fall-bracelet-case.step site/assets",
+    "serve": "node tools/serve.mjs 5173"
+  },
+  "devDependencies": {
+    "occt-import-js": "^0.0.23"
+  }
+}

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Generated from the STEP files by `npm run build:model`
+# (GitHub Actions rebuilds them on every push)
+site/assets/
+
+# Local Claude Code / editor settings
+.claude/
+.vscode/
+.idea/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
