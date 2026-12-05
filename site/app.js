@@ -145,7 +145,7 @@ CHAPTERS.forEach((ch, ci) => {
   const chEl = document.createElement('section');
   chEl.className = 'chapter';
   chEl.id = ch.id;
-  chEl.innerHTML = `<div><p class="eyebrow">Chapter ${ci + 1}</p><h2>${ch.title}</h2><p class="lead">${ch.intro}</p></div>`;
+  chEl.innerHTML = `<div class="panel"><p class="eyebrow">Chapter ${ci + 1}</p><h2>${ch.title}</h2><p class="lead">${ch.intro}</p></div>`;
   storyEl.appendChild(chEl);
   // Chapter intro: show the whole chapter's parts in context
   const chParts = ch.steps.flatMap((s) => s.names.flatMap(byName));
@@ -265,7 +265,8 @@ renderer.setAnimationLoop(() => {
     m.opacity = p.opacity;
     m.depthWrite = p.opacity > 0.95;
     p.mesh.visible = p.opacity > 0.02;
-    m.emissive.setHex(focusSet && on && st.close ? 0x2a1006 : 0x000000);
+    // Orange glow marks the focused part, but would tint the vendor models' real colours
+    m.emissive.setHex(focusSet && on && st.close && !p.vertexColor ? 0x2a1006 : 0x000000);
     m.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 3);
   }
 

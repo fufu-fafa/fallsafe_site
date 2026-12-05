@@ -31,6 +31,13 @@ const MODULES = [
     file: 'Seeed Studio XIAO-ESP32-C3.step',
     // USB-C (model +X) points to assembly +Y, where the placeholder leaves room for it
     axes: [(v) => v[2], (v) => v[0], (v) => v[1]],
+    // The file leaves some parts at a generic grey or brown "FR4"; use the real board's look.
+    // Match a mesh by its name, or by its base colour when it has no name.
+    recolor: [
+      { color: [0.22, 0.17, 0.11], rgb: [0.025, 0.025, 0.03] }, // board faces with no colour of their own (edges): black like the mask
+      { name: 'Shield', rgb: [0.78, 0.79, 0.81] }, // RF shield can: brushed silver (the printed marking on top is a separate part)
+      { name: 'CHAMFER9', rgb: [0.74, 0.75, 0.77] }, // USB-C shell: silver
+    ],
   },
   {
     placeholder: 'GY-521',
@@ -104,13 +111,23 @@ for (const mod of MODULES) {
   let faces = 0;
   for (const m of r.meshes) {
     const base = P.length / 3;
-    const rgb = m.color ?? [0.35, 0.35, 0.36];
+    // Base colour for the mesh, then per-face colours on top (pads, solder mask...)
+    const near = (a, b) => a && b && a.every((c, i) => Math.abs(c - b[i]) < 0.01);
+    const rule = mod.recolor?.find((r) => (r.name && r.name === m.name) || (r.color && near(r.color, m.color)));
+    const rgb = rule?.rgb ?? m.color ?? [0.35, 0.35, 0.36];
     const p = m.attributes.position.array, n = m.attributes.normal.array;
+    const vc = new Array(p.length);
+    for (let k = 0; k < p.length; k += 3) vc.splice(k, 3, ...rgb);
+    for (const f of m.brep_faces ?? []) {
+      if (!f.color) continue;
+      for (let t = f.first; t <= f.last; t++)
+        for (let c = 0; c < 3; c++) { const v = m.index.array[t * 3 + c]; vc.splice(v * 3, 3, ...f.color); }
+    }
     for (let k = 0; k < p.length; k += 3) {
       const v = [p[k], p[k + 1], p[k + 2]], w = [n[k], n[k + 1], n[k + 2]];
       P.push(...mod.axes.map((f) => f(v)));
       N.push(...mod.axes.map((f) => f(w)));
-      C.push(...rgb);
+      C.push(vc[k], vc[k + 1], vc[k + 2]);
     }
     for (const i of m.index.array) I.push(base + i);
     faces += m.brep_faces?.length ?? 0;

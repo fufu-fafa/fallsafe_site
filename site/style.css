@@ -79,12 +79,27 @@ td .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; m
 td.num { font-variant-numeric: tabular-nums; }
 .footer .wrap { display: flex; justify-content: space-between; padding: 28px 32px; font-size: 14px; }
 
+/* Below 1100px the model and the text share the screen, so give the
+   free-standing text (hero, chapter intros) the same frosted panel as the cards */
+@media (max-width: 1100px) {
+  .panel { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; max-width: 460px; }
+  .panel .lead { margin-bottom: 0; }
+  .hero .panel .lead { margin-bottom: 24px; }
+  .scroll-cue { margin-top: 24px; }
+}
+
 @media (max-width: 820px) {
+  .hero, .chapter, .step, .overview { margin-left: 0; padding: 0 18px; }
+  .hero { padding-top: 0; padding-bottom: 6vh; justify-content: flex-end; }
+  .chapter { align-items: flex-end; padding-bottom: 8vh; }
+  .panel { max-width: none; width: 100%; padding: 20px; }
+  .lead { font-size: 16px; }
+  .hero-stats { gap: 22px; }
+  .hero-stats b { font-size: 19px; white-space: nowrap; }
+  .scroll-cue { margin-top: 16px; }
   .nav { padding: 14px 18px; }
   .nav nav { display: none; }
-  .hero, .chapter, .step, .overview { margin-left: 0; padding: 0 18px; }
-  .hero { padding-top: 46vh; justify-content: flex-start; }
-  h1 { font-size: 48px; }
+  h1 { font-size: 40px; margin-bottom: 14px; }
   .step, .overview { align-items: flex-end; padding-bottom: 8vh; }
   .card { max-width: none; width: 100%; padding: 20px; }
   .wrap { padding: 56px 18px; }
