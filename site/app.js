@@ -266,7 +266,7 @@ renderer.setAnimationLoop(() => {
     m.depthWrite = p.opacity > 0.95;
     p.mesh.visible = p.opacity > 0.02;
     // Orange glow marks the focused part, but would tint the vendor models' real colours
-    m.emissive.setHex(focusSet && on && st.close && !p.vertexColor ? 0x2a1006 : 0x000000);
+    m.emissive.setHex(focusSet && on && st.close && !p.vertexColor ? 0x0a1a3a : 0x000000);
     m.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 3);
   }
 
